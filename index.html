@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XV Años Rock - Valeria Noemi Fuentes Basurto</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: #0f0f0f;
+  color:white;
+  text-align:center;
+}
+
+header {
+  background: linear-gradient(45deg, #ff0055, #6600ff);
+  padding:40px 20px;
+}
+
+h1 { font-size: 40px; margin:0; }
+h2 { color:#ff0055; }
+
+section { padding:40px 20px; border-bottom:1px solid #333; }
+
+button {
+  background:#ff0055;
+  border:none;
+  padding:12px 20px;
+  color:white;
+  cursor:pointer;
+  border-radius:6px;
+}
+
+.countdown {
+  font-size:28px;
+  margin-top:20px;
+}
+
+.card {
+  background:#1a1a1a;
+  padding:20px;
+  margin:20px auto;
+  max-width:400px;
+  border-radius:10px;
+}
+
+input {
+  padding:10px;
+  width:80%;
+  margin:10px 0;
+}
+
+iframe {
+  width:90%;
+  height:300px;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🤘 XV AÑOS ROCK 🤘</h1>
+  <h2>Valeria</h2>
+  <p>Querétaro, Querétaro</p>
+</header>
+
+<section>
+  <h2>👨‍👩‍👧 Datos</h2>
+  <p><strong>Papás:</strong> Gabriela & Raúl</p>
+  <p><strong>Padrinos:</strong> Bibiana & Atanasio</p>
+</section>
+
+<section>
+  <h2>⏳ Cuenta Regresiva</h2>
+  <div class="countdown" id="countdown"></div>
+</section>
+
+<section>
+  <h2>📍 Ubicación</h2>
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!"></iframe>
+  <p>Salón Rock Palace - Querétaro</p>
+</section>
+
+<section>
+  <h2>🎁 Mesa de Regalos</h2>
+  <div class="card">
+    <p>Liverpool</p>
+    <a href="#" target="_blank"><button>Ver Mesa</button></a>
+  </div>
+</section>
+
+<section>
+  <h2>📅 Itinerario</h2>
+  <p>6:00 PM - Recepción</p>
+  <p>7:00 PM - Vals</p>
+  <p>8:00 PM - Cena</p>
+  <p>9:30 PM - Pastel</p>
+  <p>10:00 PM - Fiesta Rock 🤘</p>
+</section>
+
+<section>
+  <h2>📸 Galería Instagram</h2>
+  <p>Usa el hashtag:</p>
+  <h3>#XVValeriaRock</h3>
+</section>
+
+<section>
+  <h2>👗 Código de Vestimenta</h2>
+  <p>Rock Glam</p>
+  <p>Negro, rojo, cuero, brillo 🤘</p>
+</section>
+
+<section>
+  <h2>🎟️ Genera tu Pase</h2>
+  <input type="text" id="guestName" placeholder="Escribe tu nombre">
+  <br>
+  <button onclick="generateQR()">Generar Pase</button>
+  <br><br>
+  <canvas id="qr"></canvas>
+</section>
+
+<script>
+const eventDate = new Date("2026-08-15T18:00:00").getTime();
+const countdown = document.getElementById("countdown");
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const distance = eventDate - now;
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  countdown.innerHTML = days + "d " + hours + "h "
+  + minutes + "m " + seconds + "s ";
+}, 1000);
+
+function generateQR() {
+  const name = document.getElementById("guestName").value;
+  if(!name) return alert("Escribe tu nombre");
+
+  QRCode.toCanvas(document.getElementById('qr'), 
+  "Pase XV Valeria - Invitado: " + name + " - Querétaro 2026");
+}
+</script>
+
+</body>
+</html>
